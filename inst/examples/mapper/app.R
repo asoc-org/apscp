@@ -6,6 +6,7 @@ library(mapgl)
 
 # simulate project data
 sim_project <- simulate_project()
+sim_project$solutions <- sim_project$solutions[1]
 
 # simulate settings for generating a solution
 sim_settings <- simulate_prioritization_settings(sim_project)

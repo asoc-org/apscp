@@ -75,7 +75,7 @@ test_that("app_summarizer", {
   )
   ## features panel
   ### initialization
-  app$click(selector = "a[data-value='features-panel']")
+  app$click(selector = "#summarizer-tabset a[data-value='features-panel']")
   app$wait_for_idle()
   app$expect_screenshot(name = "08-features-panel", delay = 3)
   ### hover on leftover
@@ -110,7 +110,7 @@ test_that("app_summarizer", {
   )
   ## locks panel
   ### initialization
-  app$click(selector = "a[data-value='locks-panel']")
+  app$click(selector = "#summarizer-tabset a[data-value='locks-panel']")
   app$wait_for_idle()
   app$expect_screenshot(name = "12-locks-panel", delay = 3)
   ### hover on leftover
@@ -145,7 +145,7 @@ test_that("app_summarizer", {
   )
   ## costs panel
   ### initialization
-  app$click(selector = "a[data-value='costs-panel']")
+  app$click(selector = "#summarizer-tabset a[data-value='costs-panel']")
   app$wait_for_idle()
   app$expect_screenshot(name = "16-costs-panel", delay = 3)
   ### hover on leftover
@@ -178,4 +178,48 @@ test_that("app_summarizer", {
     name = "19-costs-held",
     delay = 3
   )
+  ## table modal
+  ### initialization
+  app$click(selector = "#summarizer-show-modal")
+  app$wait_for_idle()
+  app$expect_screenshot(name = "20-table-modal", delay = 3)
+  ## change solution
+  app$wait_for_idle()
+  app$click(selector = ".modal-select-container .ts-control")
+  app$wait_for_idle()
+  app$click(selector = "#summarizer-modal-select-opt-2")
+  app$wait_for_idle()
+  app$expect_screenshot(name = "21-modal-solution-select", delay = 3)
+  ## locks table
+  app$wait_for_idle()
+  app$click(selector = "#summarizer-modal-tabset a[data-value='locks-panel']")
+  app$wait_for_idle()
+  app$expect_screenshot(name = "22-modal-locks-table", delay = 3)
+  ## costs table
+  app$wait_for_idle()
+  app$click(selector = "#summarizer-modal-tabset a[data-value='costs-panel']")
+  app$wait_for_idle()
+  app$expect_screenshot(name = "23-modal-costs-table", delay = 3)
+  ## features table
+  app$wait_for_idle()
+  app$click(
+    selector = "#summarizer-modal-tabset a[data-value='features-panel']"
+  )
+  app$wait_for_idle()
+  app$expect_screenshot(name = "24-modal-features-table", delay = 3)
+  ## search filter table
+  app$wait_for_idle()
+  app$run_js(
+    paste0(
+      "let x = document.getElementById('summarizer-modal-search-features');",
+      "x.value = 'medic';",
+      "x.dispatchEvent(new Event('keyup', { bubbles: true }));"
+    )
+  )
+  app$wait_for_idle()
+  app$expect_screenshot(name = "25-modal-search", delay = 3)
+  ## show absolute values
+  app$click(selector = "#summarizer-modal-radio-absolute")
+  app$wait_for_idle()
+  app$expect_screenshot(name = "26-modal-absolute-format", delay = 3)
 })

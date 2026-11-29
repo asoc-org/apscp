@@ -4,6 +4,9 @@ library(sf)
 library(shiny)
 library(mapgl)
 
+# simulate project data
+sim_project <- simulate_project()
+
 # define functions
 simulate_solution <- function(project) {
   # define solution index
@@ -34,17 +37,6 @@ simulate_solution <- function(project) {
       project$dataset$get_pu_column_data(paste0("s", i))
     )
   )
-}
-
-# simulate project data
-sim_project <- simulate_project()
-
-# manually overwrite id for solution
-sim_project$solutions[[1]]$id <- "ss0"
-
-# add extra solutions
-for (i in seq_len(3)) {
-  sim_project$add_solution(simulate_solution(sim_project))
 }
 
 # define user interface for Shiny application

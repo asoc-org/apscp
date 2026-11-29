@@ -30,15 +30,15 @@ test_that("app_heatmapper", {
   app$click(selector = ".solutions-select .ts-control")
   app$wait_for_idle()
   app$click(
-    selector = "#heatmapper_ids-ts-dropdown div[data-value=\"ss2\"]"
+    selector = "#heatmapper_ids-ts-dropdown div[data-value=\"sol2\"]"
   )
   app$wait_for_idle()
   app$click(
-    selector = "#heatmapper_ids-ts-dropdown div[data-value=\"ss3\"]"
+    selector = "#heatmapper_ids-ts-dropdown div[data-value=\"sol3\"]"
   )
   app$wait_for_idle()
   app$click(
-    selector = "#heatmapper_ids-ts-dropdown div[data-value=\"ss4\"]"
+    selector = "#heatmapper_ids-ts-dropdown div[data-value=\"sol4\"]"
   )
   app$wait_for_idle()
   app$run_js("$('#heatmapper_name').val('heat1').change();")
@@ -59,9 +59,7 @@ test_that("app_heatmapper", {
   app$wait_for_idle()
   app$click(selector = ".solutions-select .ts-control")
   app$wait_for_idle()
-  app$click(
-    selector = "#heatmapper_ids-ts-dropdown div[data-value=\"ss5\"]"
-  )
+  app$click(selector = "#heatmapper_ids-ts-dropdown div[data-value=\"ss6\"]")
   app$wait_for_idle()
   app$run_js("$('#heatmapper_name').val('heat2').change();")
   app$run_js("$('#heatmapper_button').prop('disabled', false)")

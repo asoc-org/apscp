@@ -69,24 +69,24 @@ eval_prioritization <- function(project, settings, prioritization) {
     performance = calc_performance_metrics(
       project$features, pu_data, prioritization, project$zones, settings
     ),
-    features = calc_repr_metrics(
-      project$features, pu_data, prioritization, project$zones
+    features = calc_feature_repr_metrics(
+      project$features, pu_data, prioritization, project$zones, settings
     ),
-    locks = calc_repr_metrics(
+    locks = calc_layer_repr_metrics(
        project$locks, pu_data, prioritization, project$zones
     ),
-    costs = calc_repr_metrics(
+    costs = calc_layer_repr_metrics(
        project$costs, pu_data, prioritization, project$zones
     )
   )
 }
 
-#' Calculate representation metrics
+#' Calculate feature representation metrics
 #'
 #' Calculate metrics to assess how well a prioritization represents a
-#' set of project components.
+#' set of features.
 #'
-#' @param x `list` with [new_feature()], [new_lock()], or [new_cost()] data.
+#' @param x `list` with [new_feature()] data.
 #'
 #' @param pu_data Object generated with
 #' `as.matrix(Dataset$get_pu_dataframe())`.
@@ -95,6 +95,126 @@ eval_prioritization <- function(project, settings, prioritization) {
 #' [solve_prioritization()].
 #'
 #' @param zones `character` vector with zone names.
+#'
+#' @param settings `list` object with settings.
+#'
+#' @return
+#' A `list` with the following elements:
+#' (`"name"`) `list` of `character` values with name of each feature.
+#' (`"total"`) `list` of `numeric` values with the total amount of each feature.
+#' (`"units"`) `list` of `character` values with units for each feature.
+#' (`"held"`) [tibble::tibble()] with the absolute amount held
+#' for each component by each zone.
+#' (`"locked"`) [tibble::tibble()] with the absolute amount locked
+#' for each component by each zone.
+#' (`"target"`) [tibble::tibble()] with the absolute target
+#' for each component by each zone.
+#'
+#' @noRd
+calc_feature_repr_metrics <- function(
+  x, pu_data, prioritization, zones, settings
+) {
+  # assert valid arguments
+  assertthat::assert_that(
+    ## x
+    is.list(x),
+    ## pu_data
+    is.matrix(pu_data),
+    ## prioritization
+    is.numeric(prioritization),
+    identical(length(prioritization), nrow(pu_data)),
+    ## zones
+    is.character(zones),
+    ## settings
+    is.list(settings)
+  )
+  assertthat::assert_that(
+    all(vapply(x, inherits, logical(1), c("Feature", "Lock", "Cost"))),
+    msg = "all `x` must be a Feature, Lock, or Cost object."
+  )
+
+  # if list is empty, then return NULL
+  if (identical(length(x), 0L)) {
+    return(list(relative = NULL, absolute = NULL)) # nocov
+  }
+
+  # calculate constants
+  nm <- vapply(x, `[[`, character(1), "name")
+  id <- vapply(x, `[[`, character(1), "id")
+  cl <- vapply(x, function(x) x$layer$column, character(1))
+
+  # calculate total amount for each layer
+  total_amount <- unname(colSums(pu_data[, cl, drop = FALSE]))
+
+  # calculate absolute held by prioritization
+  held_matrix <- vapply(
+    seq_along(zones),
+    FUN.VALUE = numeric(length(nm)),
+    function(i) {
+      c(
+        as.numeric(
+          prioritization == i |
+          prioritization == (length(zones) + i)
+        ) %*%
+        pu_data[, cl, drop = FALSE]
+      )
+    }
+  )
+  if (!is.matrix(held_matrix)) {
+   held_matrix <- matrix(held_matrix, nrow = 1)
+  }
+  colnames(held_matrix) <- zones
+
+  # calculate absolute held by lock
+  locked_matrix <- vapply(
+    seq_along(zones),
+    FUN.VALUE = numeric(length(nm)),
+    function(i) {
+      c(
+        as.numeric(prioritization == i) %*%
+        pu_data[, cl, drop = FALSE]
+      )
+    }
+  )
+  if (!is.matrix(locked_matrix)) {
+   locked_matrix <- matrix(locked_matrix, nrow = 1)
+  }
+  colnames(locked_matrix) <- zones
+
+  # calculate targets expressed as absolute values
+  target_matrix <- vapply(
+    seq_along(zones),
+    FUN.VALUE = numeric(length(nm)),
+    function(i) {
+      d <- settings$features[settings$features$zone == zones[i], , drop = FALSE]
+      d$target[match(id, d$id)] * total_amount
+    }
+  )
+  if (!is.matrix(target_matrix)) {
+   target_matrix <- matrix(target_matrix, nrow = 1)
+  }
+  colnames(target_matrix) <- zones
+
+  # return result
+  list(
+    name = as.list(nm),
+    id = as.list(id),
+    total = as.list(total_amount),
+    units = lapply(x, function(x) x$layer$legend$units),
+    held = tibble::as_tibble(held_matrix),
+    locked = tibble::as_tibble(locked_matrix),
+    target = tibble::as_tibble(target_matrix)
+  )
+}
+
+#' Calculate layer representation metrics
+#'
+#' Calculate metrics to assess how well a prioritization represents a
+#' set of project components.
+#'
+#' @param x `list` with [new_lock()], or [new_cost()] data.
+#'
+#' @inheritParams calc_layer_repr_metrics
 #'
 #' @return
 #' A `list` with the following elements:
@@ -107,7 +227,7 @@ eval_prioritization <- function(project, settings, prioritization) {
 #' for each component by each zone.
 #'
 #' @noRd
-calc_repr_metrics <- function(x, pu_data, prioritization, zones) {
+calc_layer_repr_metrics <- function(x, pu_data, prioritization, zones) {
   # assert valid arguments
   assertthat::assert_that(
     ## x
@@ -188,7 +308,7 @@ calc_repr_metrics <- function(x, pu_data, prioritization, zones) {
 #'
 #' Calculate metrics to assess the spatial coverage of a prioritization.
 #'
-#' @inheritParams calc_repr_metrics
+#' @inheritParams calc_layer_repr_metrics
 #'
 #' @return
 #' A `list` with the following elements:
@@ -257,7 +377,7 @@ calc_coverage_metrics <- function(pu_data, prioritization, zones) {
 #'
 #' Calculate metrics to assess performance of a prioritization.
 #'
-#' @inheritParams calc_repr_metrics
+#' @inheritParams calc_layer_repr_metrics
 #' @inheritParams eval_prioritization
 #'
 #' @return
@@ -285,7 +405,7 @@ calc_performance_metrics <- function(
     ## zones
     is.character(zones),
     ## settings
-    is_prioritization_settings(settings)
+    is.list(settings)
   )
   assertthat::assert_that(
     all(vapply(x, inherits, logical(1), "Feature")),
@@ -361,7 +481,7 @@ calc_performance_metrics <- function(
     name = list("Performance"),
     id = list("performance"),
     units = list("average percent target met"),
-    total = as.list(rep(1, length(zones))),
+    total = list(1),
     held = tibble::as_tibble(held_matrix),
     locked = tibble::as_tibble(locked_matrix)
   )

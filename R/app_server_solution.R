@@ -192,7 +192,6 @@ app_server_solution <- quote({
     )
     # add solution to widgets
     summarizer_add_solution(id = "summarizer", solution = sol, show = TRUE)
-    # update solution comparison sidebar
     contraster_add_solution(id = "contraster", solution = sol)
     heatmapper_add_solution(id = "heatmapper", solution = sol)
     # open solution results sidebar

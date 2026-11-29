@@ -118,15 +118,15 @@ test_that("cache methods", {
   skip_if_sim_deps_not_installed()
   # create object
   d <- simulate_spatial_data()
-  x <- create_dataset_from_sf(d, cache_columns = "solution")
+  x <- create_dataset_from_sf(d, cache_columns = "cache_solution")
   # run tests
   ## has_cache_object
-  expect_true(x$has_cache_object("solution"))
+  expect_true(x$has_cache_object("cache_solution"))
   expect_false(x$has_cache_object("asdf"))
   ## get_cache_object
   expect_equal(
-    x$get_cache_object("solution"),
-    d$solution
+    x$get_cache_object("cache_solution"),
+    d$cache_solution
   )
   ## set_cache_object
   v <- sample.int(6, x$get_n_pu(), replace = TRUE)

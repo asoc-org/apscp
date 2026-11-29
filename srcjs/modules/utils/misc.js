@@ -82,3 +82,18 @@ export function mouseCoordinates(event) {
   // return result
   return out;
 }
+
+/**
+ * Create array with sequence integer values.
+ * @param {number} min - Minimum value.
+ * @param {number} max - Maximum value.
+ * @param {number} by - Value to increment values. Defaults to 1.
+ * @return {Array<number>}
+ */
+export function seq(min, max, by = 1) {
+  let out = new Array();
+  for (let i = min; i < max; i += by) {
+    out.push(i);
+  }
+  return out;
+}

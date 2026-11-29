@@ -281,6 +281,11 @@ mapgl_add_layer <- function(
     inherits(x$layer$legend, "Legend")
   )
 
+  # if layer for x is hidden, then just return map to avoid adding layer
+  if (isTRUE(x$layer$hidden)) {
+    return(map)
+  }
+
   # prepare legend
   if (inherits(x$layer$legend, "ContinuousLegend")) {
     paint_params <- list(

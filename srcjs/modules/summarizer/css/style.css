@@ -21,7 +21,31 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  gap: var(--space-sm)
+  gap: var(--space-sm);
+}
+
+/* Header container
+   ========================================================================== */
+
+.summarizer .summarizer-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.summarizer .summarizer-header button {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+
+.summarizer .summarizer-header button:not(:disabled):hover {
+  background-color: var(--bs-btn-hover-bg) !important;
+}
+
+.ts-wrapper.summarizer-select {
+  flex: 1;
 }
 
 /* Tabset
@@ -62,4 +86,84 @@
 
 .summary-results {
   padding: var(--space-sm);
+}
+
+/* Modal
+   ========================================================================== */
+
+.summarizer-modal .modal-content {
+  --space-sm: 5px;
+  height: calc(100vh - 1rem);
+}
+
+.summarizer-modal .modal-header,
+.summarizer-modal .modal-body {
+  padding: 0.5rem;
+}
+
+.summarizer-modal .modal-menu,
+.summarizer-modal .modal-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.summarizer-modal .modal-form {
+  gap: 1rem;
+}
+
+.summarizer-modal .modal-radio-container .form-check .form-check-input {
+  margin-right: var(--space-sm);
+}
+
+.summarizer-modal .modal-form .form-label {
+  white-space: nowrap;
+}
+
+.summarizer-modal .modal-menu {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.summarizer-modal .modal-select-container,
+.summarizer-modal .modal-search-conrainer {
+  width: 33%;
+}
+
+.summarizer-modal .modal-form {
+  width: 100%;
+}
+
+.summarizer-modal .modal-select-container .ts-wrapper,
+.summarizer-modal .modal-search-container .input {
+  width: 100%;
+  max-width: 300px;
+}
+
+.summarizer-modal .button-close {
+  margin-left: 0 !important;
+}
+
+.summarizer-modal .color-success {
+  color: var(--bs-success);
+}
+
+.summarizer-modal .color-failure {
+  color: var(--bs-danger);
+}
+
+/* remove extra spacers */
+.summarizer-modal th[colspan = '2'] .dt-column-header span.dtcc:not(:last-of-type),
+.summarizer-modal th[colspan = '3'] .dt-column-header span.dtcc:not(:last-of-type),
+.summarizer-modal th[colspan = '4'] .dt-column-header span.dtcc:not(:last-of-type) {
+  display: none;
+}
+
+.summarizer-modal th .dt-column-header div.dtcc-spacer {
+  margin-right: 0 !important;
+}
+
+/* force spacers to appear to the right of column names */
+.summarizer-modal th[colspan = '1'] .dt-column-header {
+  flex-direction: row !important;
 }

@@ -198,8 +198,8 @@ test_that("methods", {
     "Lock"
   )
   ## has_cache_object
-  expect_false(x$dataset$has_pu_column("solution2"))
-  expect_true(x$has_cache_object("solution2"))
+  expect_false(x$dataset$has_pu_column("cache_solution"))
+  expect_true(x$has_cache_object("cache_solution"))
   expect_false(x$has_cache_object("asdf"))
   ## set_cache_object
   v <- letters[1:5]

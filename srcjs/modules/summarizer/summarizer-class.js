@@ -1,8 +1,21 @@
 /** Import dependencies */
 // Tom Select module
 import "tom-select/dist/css/tom-select.bootstrap5.css";
-import TomSelect from 'tom-select/dist/js/tom-select.complete.min.js';
+import TomSelect from "tom-select/dist/js/tom-select.complete.min.js";
+// Datatables module
+import DataTable from "datatables.net-bs5";
+import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
+import "datatables.net-columncontrol-dt";
+import "datatables.net-columncontrol-dt/css/columnControl.dataTables.min.css";
 // functions to create elements
+import {createSummaryTableArray} from "./create-table-array.js";
+import {createFeaturesTableArray} from "./create-table-array.js";
+import {createLocksTableArray} from "./create-table-array.js";
+import {createCostsTableArray} from "./create-table-array.js";
+import {createSummaryTable} from "./table-scaffold.js";
+import {createFeaturesTable} from "./table-scaffold.js";
+import {createLocksTable} from "./table-scaffold.js";
+import {createCostsTable} from "./table-scaffold.js";
 import {createSummaryPanel} from "./create-summary-panel.js";
 import {createFeaturesPanel} from "./create-features-panel.js";
 import {createLocksPanel} from "./create-locks-panel.js";
@@ -68,6 +81,42 @@ export class Summarizer {
    * @type {HTMLElement}
    */
   _tooltipsContainer;
+
+  /**
+   * HTML Element that contains the select input for the modal.
+   * @type {HTMLElement}
+   */
+  _modalSelect;
+
+  /**
+   * Value denoting the selected radio option.
+   * @type {string}
+   */
+  _modalRadio = "relative";
+
+  /**
+   * Summary table for the modal.
+   * @type {DataTable}
+   */
+  _modalSummaryTable;
+
+  /**
+   * Features table for the modal.
+   * @type {DataTable}
+   */
+  _modalFeaturesTable;
+
+  /**
+   * Locks table for the modal.
+   * @type {DataTable}
+   */
+  _modalLocksTable;
+
+  /**
+   * Costs table for the modal.
+   * @type {DataTable}
+   */
+  _modalCostsTable;
 
   /**
    * Construct a new Solver object.
@@ -163,15 +212,119 @@ export class Summarizer {
       searchField: ["name"],
       maxItems: 1,
       maxOptions: null,
-      sortField: "sort",
+      sortField: "name",
       closeAfterSelect: true,
-      onChange: (value) => {this.showSolution(value)},
+      onChange: (value) => {
+        // show charts for solution
+        this.showSolution(value)
+        // update solution tables in modal
+        this._modalSelect.tomselect.addItem(value);
+      }
     });
+
+    // initialize modal
+    let modal = element
+      .querySelector(".summarizer-modal-template")
+      .content
+      .querySelector(".modal")
+      .cloneNode(true);
+    this._modalSelect = modal.querySelector(".summarizer-modal-select");
+    new TomSelect(this._modalSelect, {
+      options: defaultOptions,
+      items: defaultItem,
+      create: false,
+      labelField: "name",
+      searchField: ["name"],
+      maxItems: 1,
+      maxOptions: null,
+      sortField: "name",
+      closeAfterSelect: true,
+      onChange: (value) => {
+        this.showSolutionTables(value, this._modalRadio);
+      }
+    });
+    document.body.append(modal);
+
+    // add event listeners to radio buttons
+    modal
+      .querySelectorAll(".modal-radio-container")
+      .forEach(x => {
+        x.addEventListener("change", (event) => {
+          this._modalRadio = event.target.getAttribute("data-value");
+          this.showSolutionTables(
+            this._modalSelect.tomselect.getValue(),
+            this._modalRadio
+          );
+        });
+      });
+
+    // initialize tables for modal
+    this._modalSummaryTable = createSummaryTable(this._zones);
+    this._modalFeaturesTable = createFeaturesTable(this._zones);
+    this._modalCostsTable = createCostsTable(this._zones);
+    this._modalLocksTable = createLocksTable(this._zones);
+
+    // add event listener to search boxes
+    modal
+      .querySelector(".modal-search-summary-panel .modal-search-summary")
+      .addEventListener("keyup", (event) => {
+        this._modalSummaryTable.search(event.target.value).draw();
+      });
+    modal
+      .querySelector(".modal-search-features-panel .modal-search-features")
+      .addEventListener("keyup", (event) => {
+        this._modalFeaturesTable.search(event.target.value).draw();
+      });
+    modal
+      .querySelector(".modal-search-locks-panel .modal-search-locks")
+      .addEventListener("keyup", (event) => {
+        this._modalLocksTable.search(event.target.value).draw();
+      });
+    modal
+      .querySelector(".modal-search-costs-panel .modal-search-costs")
+      .addEventListener("keyup", (event) => {
+        this._modalCostsTable.search(event.target.value).draw();
+      });
+
+    // add event listeners to modal tabs so that make search boxes visible
+    modal.querySelectorAll(".tabbable ul.nav li a.nav-link").forEach(x => {
+      x.addEventListener("click", (event) => {
+        // find identifier for panel
+        let v = event.target;
+        if (v.nodeName === "I") {
+          v = v.parentNode;
+        }
+        v = v.getAttribute("data-value");
+        // update visibility of search boxes
+        modal.querySelectorAll(".modal-search").forEach(el => {
+          if (el.classList.contains(`modal-search-${v}`)) {
+            el.style.display = "flex";
+          } else {
+            el.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // append tables to modal
+    modal
+      .querySelector(".summary-table-container")
+      .appendChild(this._modalSummaryTable.table().container());
+    modal
+      .querySelector(".features-table-container")
+      .appendChild(this._modalFeaturesTable.table().container());
+    modal
+      .querySelector(".costs-table-container")
+      .appendChild(this._modalCostsTable.table().container());
+    modal
+      .querySelector(".locks-table-container")
+      .appendChild(this._modalLocksTable.table().container());
 
     // if project contains at least one solution, then show first
     if (project.solutions.length > 0) {
       this.showSolution(project.solutions[0].id);
     }
+
   }
 
   /**
@@ -181,10 +334,16 @@ export class Summarizer {
    * @return {void}
    */
   addSolution(solution, show = true) {
-    // add solution
+    // add solution to widget
     this._solutions.set(solution.id, solution);
     // update select with new solution
-    this._select.tomselect.addOption({value: solution.id, name: solution.name});
+    this._select.tomselect.addOption(
+      {value: solution.id, name: solution.name}
+    );
+    // update modal select with new solution
+    this._modalSelect.tomselect.addOption(
+      {value: solution.id, name: solution.name}
+    );
     // if needed, show solution
     if (show === true) {
       this._select.tomselect.setValue(solution.id);
@@ -216,7 +375,40 @@ export class Summarizer {
       this._costsPanel.replaceChildren(
         createCostsPanel(solution, this._zones, this._tooltipsContainer.id)
       );
+      this.showSolutionTables(id, this._modalRadio);
     }
   }
 
+  /**
+   * Show tables for solution.
+   * @param {string} id - Identifier for solution.
+   * @param {string} type - Value indicating if solution tables should contain
+   * "absolute"` or "relative"` values.
+   * @return {void}
+   */
+  showSolutionTables(id, type) {
+    // find solution
+    let sol = this._solutions.get(id);
+    // update tables with solution metrics
+    this._modalSummaryTable
+      .clear()
+      .rows
+      .add(createSummaryTableArray(sol, type))
+      .draw();
+    this._modalFeaturesTable
+      .clear()
+      .rows
+      .add(createFeaturesTableArray(sol, this._themes, type))
+      .draw();
+    this._modalLocksTable
+      .clear()
+      .rows
+      .add(createLocksTableArray(sol, type))
+      .draw();
+    this._modalCostsTable
+      .clear()
+      .rows
+      .add(createCostsTableArray(sol, type))
+      .draw();
+  }
 }
