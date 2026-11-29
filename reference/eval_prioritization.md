@@ -112,12 +112,6 @@ eval_prioritization(sim_project, sim_settings, sim_prioritization)
 #> $performance$total[[1]]
 #> [1] 1
 #> 
-#> $performance$total[[2]]
-#> [1] 1
-#> 
-#> $performance$total[[3]]
-#> [1] 1
-#> 
 #> 
 #> $performance$held
 #> # A tibble: 1 × 3
@@ -220,6 +214,16 @@ eval_prioritization(sim_project, sim_settings, sim_prioritization)
 #> 3        20.8    20.4       23.7 
 #> 4        13.4    11.6       13.2 
 #> 5        16.8    15.9       18.0 
+#> 
+#> $features$target
+#> # A tibble: 5 × 3
+#>   Biodiversity Tourism Scientific
+#>          <dbl>   <dbl>      <dbl>
+#> 1        59.6     14.9        0  
+#> 2         5.62    16.9        0  
+#> 3        13.0     38.9       13.0
+#> 4        38.2      0          0  
+#> 5        20.3     30.4        0  
 #> 
 #> 
 #> $locks

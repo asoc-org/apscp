@@ -82,6 +82,6 @@ print(x)
 #> A <Lock> object.
 #> • name: "lock"
 #> • zone: "scientific"
-#> • id: "5e0fc408-601c-4474-ad56-66034683586d"
+#> • id: "7612fe47-d456-4cf2-bb2e-5aa01eb2e78b"
 #> • layer: <Layer> object
 ```

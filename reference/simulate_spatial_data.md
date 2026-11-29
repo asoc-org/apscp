@@ -44,7 +44,7 @@ d <- simulate_spatial_data()
 
 # preview object
 print(d)
-#> Simple feature collection with 90 features and 12 fields
+#> Simple feature collection with 90 features and 16 fields
 #> Geometry type: POLYGON
 #> Dimension:     XY
 #> Bounding box:  xmin: -20 ymin: -30 xmax: 20 ymax: 30
@@ -61,15 +61,26 @@ print(d)
 #> 8  211.0424 0.7219284 0.4142271 0.5411391 0.5479991 0.5510725    NA     1
 #> 9  210.3878 0.7435505 0.4123446 0.4763017 0.5498153 0.5991256    NA    NA
 #> 10 204.3971 0.7631509 0.4038949 0.4147364 0.5348758 0.6448475    NA    NA
-#>    invasive_species solution solution2                       geometry _index
-#> 1                 1        6         5 POLYGON ((-20 24, -20 30, -...      1
-#> 2                 1        2         0 POLYGON ((-16 24, -16 30, -...      2
-#> 3                 1        6         6 POLYGON ((-12 24, -12 30, -...      3
-#> 4                 1        4         1 POLYGON ((-8 24, -8 30, -4 ...      4
-#> 5                 0        1         0 POLYGON ((-4 24, -4 30, 0 3...      5
-#> 6                 1        0         1 POLYGON ((0 24, 0 30, 4 30,...      6
-#> 7                 0        6         2 POLYGON ((4 24, 4 30, 8 30,...      7
-#> 8                 0        3         2 POLYGON ((8 24, 8 30, 12 30...      8
-#> 9                 0        6         1 POLYGON ((12 24, 12 30, 16 ...      9
-#> 10                0        1         6 POLYGON ((16 24, 16 30, 20 ...     10
+#>    invasive_species solution solution2 solution3 solution4 solution5
+#> 1                 0        6         5         3         2         5
+#> 2                 0        2         0         5         3         2
+#> 3                 1        6         6         3         5         5
+#> 4                 1        4         1         5         0         1
+#> 5                 1        1         0         6         6         5
+#> 6                 1        0         1         3         6         1
+#> 7                 0        6         2         0         3         4
+#> 8                 1        3         2         4         6         1
+#> 9                 0        6         1         4         3         2
+#> 10                0        1         6         2         0         5
+#>    cache_solution                       geometry _index
+#> 1               5 POLYGON ((-20 24, -20 30, -...      1
+#> 2               0 POLYGON ((-16 24, -16 30, -...      2
+#> 3               2 POLYGON ((-12 24, -12 30, -...      3
+#> 4               3 POLYGON ((-8 24, -8 30, -4 ...      4
+#> 5               5 POLYGON ((-4 24, -4 30, 0 3...      5
+#> 6               4 POLYGON ((0 24, 0 30, 4 30,...      6
+#> 7               5 POLYGON ((4 24, 4 30, 8 30,...      7
+#> 8               4 POLYGON ((8 24, 8 30, 12 30...      8
+#> 9               6 POLYGON ((12 24, 12 30, 16 ...      9
+#> 10              2 POLYGON ((16 24, 16 30, 20 ...     10
 ```

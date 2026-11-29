@@ -56,12 +56,12 @@ print(x)
 #>   • bbox: -20, -30, 20, 30(xmin/ymin/xmax/ymax)
 #> • Dataset:
 #>   • Number of planning units: 90
-#>   • Planning unit path: /tmp/RtmpTQBxqa/file7fba4e7c8538.gpkg
-#>   • Boundary path: /tmp/RtmpTQBxqa/file7fba646444c7.rds
+#>   • Planning unit path: /tmp/RtmpqtPuDL/file52eb77db240d.gpkg
+#>   • Boundary path: /tmp/RtmpqtPuDL/file52eb5e7543a7.rds
 #>   • Boundary data loaded: TRUE
 #> • Components:
 #>   • Number of features: 5
 #>   • Number of locks: 2
 #>   • Number of costs: 1
-#>   • Number of solutions: 1
+#>   • Number of solutions: 5
 ```

@@ -80,7 +80,7 @@ x <- new_dataset(sim_path1, sim_path2, sim_path3)
 print(x)
 #> A <Dataset> object.
 #> • Number of planning units: 90
-#> • Planning unit path: /tmp/RtmpTQBxqa/file7fba18ad5dcf.gpkg
-#> • Boundary path: /tmp/RtmpTQBxqa/file7fba766103ac.rds
+#> • Planning unit path: /tmp/RtmpqtPuDL/file52eb5226ec84.gpkg
+#> • Boundary path: /tmp/RtmpqtPuDL/file52eb74c3cd47.rds
 #> • Boundary data loaded: TRUE
 ```

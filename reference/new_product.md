@@ -71,6 +71,6 @@ x <- new_product(
 print(x)
 #> A <Product> object.
 #> • name: "prod"
-#> • id: "78361cd3-e0d0-47a2-bb49-ae4ea62cce89"
+#> • id: "702a12c3-bac1-4f46-a652-901cfa68b0a2"
 #> • layer: <Layer> object
 ```
