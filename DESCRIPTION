@@ -52,8 +52,7 @@ Imports:
     markdown (>= 2.0),
     mirai (>= 2.7.2),
     dplyr (>= 1.2.1),
-    digest (>= 0.6.39),
-    DT (>= 0.34.0) 
+    digest (>= 0.6.39)
 Suggests:
     slam (>= 0.1-56),
     gurobi (>= 13.0-2),
