@@ -38,13 +38,20 @@ simulate_spatial_data <- function(seed = 500) {
     fts <- prioritizr::get_sim_features()
     idx <- terra::cells(is.na(pu), 0)[[1]]
 
-    # create simulated solution with 3 zones
-    solution <- pu * NA_real_
-    solution[idx] <- sample(seq(0, 6), size = length(idx), replace = TRUE)
+    # create simulated solutions with 3 zones
+    solutions <- terra::rast(lapply(
+      seq_len(5),
+      function(i) {
+        x <- pu * NA_real_
+        x[idx] <- sample(seq(0, 6), size = length(idx), replace = TRUE)
+        x
+      }
+    ))
 
     # create cached simulated solution with 3 zones
-    solution2 <- pu * NA_real_
-    solution2[idx] <- sample(seq(0, 6), size = length(idx), replace = TRUE)
+    cached_solution <- pu * NA_real_
+    cached_solution[idx] <-
+      sample(seq(0, 6), size = length(idx), replace = TRUE)
 
     # create binary layer
     binary <- pu * NA_real_
@@ -57,8 +64,8 @@ simulate_spatial_data <- function(seed = 500) {
       prioritizr::get_sim_locked_in_raster(),
       prioritizr::get_sim_locked_out_raster(),
       binary,
-      solution,
-      solution2
+      solutions,
+      cached_solution
     )
     names(d) <- c(
       "cost",
@@ -67,7 +74,8 @@ simulate_spatial_data <- function(seed = 500) {
       "camps",
       "invasive_species",
       "solution",
-      "solution2"
+      paste0("solution", seq(2, terra::nlyr(solutions))),
+      "cache_solution"
     )
     terra::ext(d) <- c(-20, 20, -30, 30)
     terra::crs(d) <- "epsg:4326"
@@ -132,7 +140,7 @@ simulate_project <- function(seed = 500) {
     d <- simulate_spatial_data(seed = seed)
 
     # create dataset
-    dataset <- create_dataset_from_sf(d, cache_columns = "solution2")
+    dataset <- create_dataset_from_sf(d, cache_columns = "cache_solution")
 
     # create tile
     td <- tempdir()
@@ -278,26 +286,33 @@ simulate_project <- function(seed = 500) {
       solutions = list()
     )
 
-    # create prioritization settings
-    s <- simulate_prioritization_settings(out)
-
-    # add solution to project
-    out$add_solution(
-      new_solution(
-        name = "Solution 1",
-        layer = new_layer(
-          dataset = dataset,
-          tile = tile,
-          column = "solution",
-          visible = TRUE,
-          legend = create_solution_legend(out),
-          provenance = provenance,
-          total = unname(dataset$get_pu_column_total("solution"))
-        ),
-        settings = s,
-        metrics = eval_prioritization(out, s, d$solution)
+    # add solutions to project
+    for (i in seq_len(5)) {
+      ## simulate prioritization settings for i'th solution
+      s <- simulate_prioritization_settings(out)
+      ## set parameters
+      n <- ifelse(i == 1, "Solution", paste0("Solution ", i))
+      id <- ifelse(i == 1, "solution", paste0("sol", i))
+      col <- ifelse(i == 1, "solution", paste0("solution", i))
+      ## add i'th solution to project
+      out$add_solution(
+        new_solution(
+          name = n,
+          id = id,
+          layer = new_layer(
+            dataset = dataset,
+            tile = tile,
+            column = col,
+            visible = TRUE,
+            legend = create_solution_legend(out),
+            provenance = provenance,
+            total = unname(dataset$get_pu_column_total(col))
+          ),
+          settings = s,
+          metrics = eval_prioritization(out, s, d[[col]])
+        )
       )
-    )
+    }
 
     # return project
     out

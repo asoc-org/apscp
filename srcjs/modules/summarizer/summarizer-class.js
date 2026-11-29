@@ -222,11 +222,6 @@ export class Summarizer {
       }
     });
 
-    // if project contains at least one solution, then show first
-    if (project.solutions.length > 0) {
-      this.showSolution(project.solutions[0].id);
-    }
-
     // initialize modal
     let modal = element
       .querySelector(".summarizer-modal-template")
@@ -324,6 +319,12 @@ export class Summarizer {
     modal
       .querySelector(".locks-table-container")
       .appendChild(this._modalLocksTable.table().container());
+
+    // if project contains at least one solution, then show first
+    if (project.solutions.length > 0) {
+      this.showSolution(project.solutions[0].id);
+    }
+
   }
 
   /**
