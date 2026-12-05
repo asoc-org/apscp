@@ -68,7 +68,7 @@ export class FeatureControl {
     }
     // cache options for select menu
     this._cache = projectSelectOptions(
-      project, true, false, false, false, true
+      project, true, false, false, false, false, true
     );
     // set starting options
     this._cache.items = Array();
@@ -133,6 +133,7 @@ export class FeatureControl {
     el.appendChild(menuElement);
     element.appendChild(el);
     // initialize select menu
+    let triggerItemRemove = true;
     new TomSelect(this._select, {
       items: this._cache.items,
       options: this._cache.options,
@@ -224,7 +225,7 @@ export class FeatureControl {
       },
       onItemRemove: (value) => {
         // handle value
-        if (value === "_selectall") {
+        if (value === "_selectall" && triggerItemRemove) {
           // if value is for select all item, then deselect all items
           this._select.tomselect.clear();
           this._select.tomselect.close();
@@ -237,7 +238,9 @@ export class FeatureControl {
             // hide value
             x.element.style.display = "none";
             // uncheck select all checkbox
+            triggerItemRemove = false;
             this._select.tomselect.removeItem("_selectall");
+            triggerItemRemove = true;
           }
         }
       }

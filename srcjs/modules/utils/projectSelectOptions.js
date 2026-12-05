@@ -13,6 +13,8 @@
  * output?  Default to `TRUE`.
  * @param {boolean} includeSolutions - Should solutions be included in the
  * output? Default to `TRUE`.
+ * @param {boolean} includeProducts - Should products be included in the
+ * output? Default to `TRUE`.
  * @param {boolean} includeSelectAll - Should an option be included to
  * select all options? Default to `FALSE`.
  * output?
@@ -24,6 +26,7 @@ export function projectSelectOptions(
   includeCosts = true,
   includeLocks = true,
   includeSolutions = true,
+  includeProducts = true,
   includeSelectAll = false
 ) {
   // initialize variables
@@ -40,10 +43,14 @@ export function projectSelectOptions(
   if (includeSolutions) {
     n += project.solutions.reduce((v, x) => v + x.layer.hidden === false, 0);
   }
+  if (includeProducts) {
+    n += project.products.reduce((v, x) => v + x.layer.hidden === false, 0);
+  }
   let options = Array(n);
   let groups = new Set();
   let includeClass =
-    (includeFeatures + includeCosts + includeLocks + includeSolutions) > 1;
+    (includeFeatures + includeCosts + includeLocks + includeSolutions +
+      includeProducts) > 1;
   // define counters
   let i, j, k;
   k = 0;
@@ -100,6 +107,16 @@ export function projectSelectOptions(
     }
     groups.add("Solutions");
   }
+  // if needed, add solutions
+  if (includeProducts) {
+    for (i = 0; i < project.products.length; ++i) {
+      if (project.products[i].layer.hidden === false) {
+        options[k] = selectOption(project.products[i], includeClass);
+      }
+      ++k;
+    }
+    groups.add("Products");
+  }
   // return object
   return {
     options: options,
@@ -135,7 +152,9 @@ export function selectOption(x, includeClass = true) {
     out.group = group;
   }
   // process sort key
-  let ord = ["Select all", "Features", "Locks", "Costs", "Solutions"];
+  let ord = [
+    "Select all", "Features", "Locks", "Costs", "Solutions", "Products"
+  ];
   let i = ord.indexOf(group) + 1;
   if (i < 0) {
     i = 999; // if class not recognized, then put it last

@@ -65,5 +65,6 @@ utils::globalVariables(
 #' @importFrom RSQLite SQLite
 #' @importFrom shinyalert shinyalert
 #' @importFrom markdown markdownToHTML
+#' @importFrom archive archive
 #' @export
 NULL

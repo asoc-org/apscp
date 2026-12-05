@@ -348,6 +348,45 @@ test_that("read_project/write_project (rds)", {
   )
 })
 
+test_that("export_project (ids = NULL)", {
+  # define skips
+  skip_if_sim_deps_not_installed()
+  # create object
+  x <- simulate_project()
+  path <- tempfile(fileext = ".gpkg")
+  export_project(x, path = path)
+  # run tests
+  expect_true(file.exists(path))
+  expect_s3_class(sf::read_sf(path), "sf")
+})
+
+test_that("export_project (ids = character)", {
+  # define skips
+  skip_if_sim_deps_not_installed()
+  # create object
+  x <- simulate_project()
+  pc <- list(
+    x$features[[1]],
+    x$features[[2]],
+    x$features[[3]],
+    x$locks[[1]],
+    x$solutions[[1]]
+  )
+  path <- tempfile(fileext = ".gpkg")
+  export_project(
+    x, path = path,
+    ids = vapply(pc, function(x) x$id, character(1))
+  )
+  # run tests
+  expect_true(file.exists(path))
+  y <- sf::read_sf(path)
+  expect_s3_class(y, "sf")
+  expect_setequal(
+    names(y),
+    c(vapply(pc, function(x) x$name, character(1)), "geom")
+  )
+})
+
 test_that("read_builtin_project", {
   # create object
   x <- read_builtin_project()

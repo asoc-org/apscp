@@ -52,7 +52,8 @@ Imports:
     markdown (>= 2.0),
     mirai (>= 2.7.2),
     dplyr (>= 1.2.1),
-    digest (>= 0.6.39)
+    digest (>= 0.6.39),
+    archive (>= 1.1.14)
 Suggests:
     slam (>= 0.1-56),
     gurobi (>= 13.0-2),
@@ -90,6 +91,7 @@ Collate:
     'app_config.R'
     'app_server.R'
     'app_server_contraster.R'
+    'app_server_downloader.R'
     'app_server_heatmapper.R'
     'app_server_initialize.R'
     'app_server_logging.R'
@@ -156,6 +158,9 @@ Collate:
     'widget_contraster_html.R'
     'widget_contraster_server.R'
     'widget_contraster_ui.R'
+    'widget_downloader_html.R'
+    'widget_downloader_server.R'
+    'widget_downloader_ui.R'
     'widget_heatmapper_html.R'
     'widget_heatmapper_server.R'
     'widget_heatmapper_ui.R'

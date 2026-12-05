@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Downloader style
+   ========================================================================== */
+
+/* define CSS variables */
+.downloader {
+  --space-sm: 5px;
+}
+
+
+/* Select element
+   ========================================================================== */
+
+.downloader .downloader-select.ts-wrapper.multi .ts-control {
+  height: 40vh;
+  overflow-y: auto;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+
+#downloader_select-ts-dropdown {
+  max-height: 35vh;
+  overflow-y: auto;
+}
+
+/* Download button element
+   ========================================================================== */
+
+.downloader .downloader-button-container {
+  margin-top: var(--space-sm);
+  width: fit-content;
+}
+
+.downloader .downloader-button-container:has(> button[disabled]){
+  cursor: not-allowed;
+}
+
+/* Button elements
+   ========================================================================== */
+
+.downloader button:not(:disabled):hover {
+  background-color: var(--bs-btn-hover-bg) !important;
+}
+
+.downloader button:disabled {
+  cursor: not-allowed;
+}
