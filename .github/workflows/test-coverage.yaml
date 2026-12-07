@@ -91,7 +91,7 @@ jobs:
 
       - name: Install extra packages
         run: |
-          install.packages(c("sessioninfo", "covr"))
+          renv::install(c("sessioninfo", "covr"))
         shell: Rscript {0}
 
       - name: Session information
