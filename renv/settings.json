@@ -1,7 +1,7 @@
 {
   "bioconductor.version": null,
   "external.libraries": [],
-  "ignored.packages": ["gurobi", "apscp"],
+  "ignored.packages": ["gurobi", "apscp", "cplexAPI"],
   "lockfile.sanitize": true,
   "package.dependency.fields": [
     "Imports",
