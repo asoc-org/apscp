@@ -89,7 +89,7 @@ jobs:
 
       - name: Install extra packages
         run: |
-          install.packages(c("sessioninfo", "pkgdown", "remotes"))
+          renv::install(c("sessioninfo", "pkgdown", "remotes"))
           remotes::install_local()
         shell: Rscript {0}
 

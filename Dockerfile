@@ -19,9 +19,8 @@ RUN apt-get update \
     libglpk-dev \
     libabsl-dev \
     libsqlite3-mod-spatialite \
-    libcurl4-gnutls-dev \
     libssl-dev \
-    libudunits2-dev \
+    libcurl4-openssl-dev \
     libudunits2-dev \
     libgdal-dev \
     libgeos-dev \
