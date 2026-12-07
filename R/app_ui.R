@@ -19,6 +19,7 @@ app_ui <- function(request) {
           id = "left_sidebar",
           list(
             shiny::icon("layer-group"),
+            shiny::icon("download"),
             shiny::icon("envelope"),
             shiny::icon("heart")
           ),
@@ -29,8 +30,17 @@ app_ui <- function(request) {
             tooltip = "Open sidebar with map layers.",
             mapperOutput("mapper", height = "100%", width = "100%")
           ),
+          sidebar_pane(
+            title = "Downloads",
+            id = "download_pane",
+            icon = NULL,
+            tooltip = "Open sidebar to download data and solutions.",
+            downloaderOutput("downloader", height = "100%", width = "100%")
+          ),
           contact_sidebar_pane(id = "contact_pane", icon = NULL),
-          acknowledgments_sidebar_pane(id = "acknowledgments_pane", icon = NULL)
+          acknowledgments_sidebar_pane(
+            id = "acknowledgments_pane", icon = NULL
+          )
         ),
         ## right side bar
         sidebar_tabs(
@@ -54,7 +64,7 @@ app_ui <- function(request) {
             id = "results_pane",
             icon = NULL,
             tooltip = "Open sidebar for solution results.",
-            # disabled = TRUE,
+            disabled = TRUE,
             summarizerOutput("summarizer", height = "100%", width = "100%")
           ),
           sidebar_pane(

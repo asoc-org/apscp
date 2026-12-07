@@ -325,6 +325,81 @@ map_project <- function(x, ...) {
   m
 }
 
+#' Export project
+#'
+#' Write a geogackage to disk that conains data from a project.
+#'
+#' @inheritParams write_project
+#'
+#' @param path `character` file path to save the geopackage file.
+#' Note that `path` must have a `.zip` or `.gpkg` file extension.
+#'
+#' @param ids `character` vector of identifiers for project components
+#' to save (e.g., [new_feature()], [new_lock()], [new_cost()],
+#' [new_solution()], or [new_product()] objects). Defaults
+#' `NULL` such that data for all project components are saved.
+#'
+#' @return An invisible `TRUE`.
+#'
+#' @export
+export_project <- function(x, path, ids = NULL) {
+  # assert valid arguments
+  assertthat::assert_that(
+    inherits(x, "Project"),
+    assertthat::is.string(path),
+    assertthat::noNA(path),
+    endsWith(path, ".gpkg")
+  )
+
+  # define file path to save geopackage
+  temp_dir <- tempfile()
+  dir.create(temp_dir, showWarnings = FALSE, recursive = TRUE)
+  temp_path <- paste0(temp_dir, "/", basename(path))
+
+  # identify project compononents to retain
+  pc <-
+    list(x$features, x$locks, x$costs, x$solutions, x$products) |>
+    unlist(recursive = FALSE)
+  if (!is.null(ids)) {
+    pc <- Filter(function(x) x$id %in% ids, pc)
+  }
+
+  assertthat::assert_that(
+    length(pc) > 0,
+    msg = "`ids` does not contain any recognized project components."
+  )
+
+  # prepare display names and column names
+  display_names <- vapply(pc, function(x) x$name, character(1))
+  column_names <- vapply(pc, function(x) x$layer$column, character(1))
+
+  # create geopackage with selected fields
+  sf::gdal_utils(
+    util = "vectortranslate",
+    source = x$dataset$pu_path,
+    destination = temp_path,
+    options = c(
+      "-f", "GPKG",
+      "-sql", paste0(
+        "SELECT ",
+        paste(
+          paste0("\"", column_names, "\" AS \"", display_names, "\""),
+          collapse = ", "
+        ),
+        ", geom FROM ",
+        x$dataset$pu_db_table
+      )
+    )
+  )
+
+  # move file to desired file path
+  if (file.exists(path)) unlink(path, force = TRUE) # nocov
+  file.rename(temp_path, path)
+
+  # return success
+  invisible(TRUE)
+}
+
 #' Get project element
 #'
 #' Get a [new_feature()], [new_cost()], [new_lock()], or [new_solution()]

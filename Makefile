@@ -78,6 +78,9 @@ app_contraster: bundle_dev
 app_heatmapper: bundle_dev
 	$(R) --slave -e "devtools::load_all();options(shiny.launch.browser=TRUE);run_example_app('heatmapper')"
 
+app_downloader: bundle_dev
+	$(R) --slave -e "devtools::load_all();options(shiny.launch.browser=TRUE);run_example_app('downloader')"
+
 ## run checks
 check:
 	echo "\n===== R CMD CHECK =====\n" > check.log 2>&1

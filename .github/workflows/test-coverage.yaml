@@ -87,11 +87,11 @@ jobs:
       - uses: r-lib/actions/setup-renv@v2
         with:
           profile: '"dev"'
-          cache-version: 3
+          cache-version: 4
 
       - name: Install extra packages
         run: |
-          install.packages(c("sessioninfo", "covr"))
+          renv::install(c("sessioninfo", "covr"))
         shell: Rscript {0}
 
       - name: Session information

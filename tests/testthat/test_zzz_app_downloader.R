@@ -1,0 +1,45 @@
+test_that("app_downloader", {
+  # define skips
+  skip_on_cran()
+  skip_if_not_installed("shinytest2")
+  skip_on_os("windows")
+  skip_on_os("mac")
+  # find application
+  path <- system.file("examples", "downloader", package = "apscp")
+  # initialize application
+  shinytest2::local_app_support(path)
+  app <- shinytest2::AppDriver$new(
+    path, variant = shinytest2::platform_variant(),
+    name = "downloader",
+    seed = 500, options = list(shiny.port = 8088),
+    height = 810, width = 1407
+  )
+  on.exit(app$stop())
+  # run tests
+  ## initialization
+  app$wait_for_idle()
+  app$expect_screenshot(name = "01-initial", delay = 3)
+  ## select features
+  app$wait_for_idle()
+  app$click(selector = "#downloader .ts-control")
+  app$wait_for_idle()
+  app$click(selector = "#downloader_select-ts-dropdown div[data-group=\"Features (Scientific: Medicinal species)\"] input")
+  app$wait_for_idle()
+  app$expect_screenshot(name = "02-features", delay = 3)
+  ## select new solution
+  app$wait_for_idle()
+  app$click(selector = "#new_solution_button")
+  app$wait_for_idle()
+  app$click(selector = "#downloader .ts-control")
+  app$wait_for_idle()
+  app$click(selector = "#downloader .ts-control")
+  app$wait_for_idle()
+  app$run_js(paste0(
+    "const el = document.getElementById('downloader_select-ts-dropdown');",
+    "el.scrollTop = el.scrollHeight;"
+  ))
+  app$wait_for_idle()
+  app$click(selector = "#downloader_select-ts-dropdown div[data-value=\"ss6\"]")
+  app$wait_for_idle()
+  app$expect_screenshot(name = "03-new-solution", delay = 3)
+})

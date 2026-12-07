@@ -30,3 +30,13 @@ if (interactive()) {
 if (file.exists("/usr/bin/google-chrome")) {
   options(browser = "/usr/bin/google-chrome")
 }
+
+# define function to install Gurobi
+install_gurobi <- function() {
+  renv::install(
+    dir(
+      paste0(Sys.getenv("GUROBI_HOME"), "/R"), "^.*\\.tar\\.gz",
+      full.names = TRUE
+    )
+  )
+}

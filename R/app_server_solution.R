@@ -194,6 +194,7 @@ app_server_solution <- quote({
     summarizer_add_solution(id = "summarizer", solution = sol, show = TRUE)
     contraster_add_solution(id = "contraster", solution = sol)
     heatmapper_add_solution(id = "heatmapper", solution = sol)
+    downloader_add_project_component(id = "downloader", x = sol)
     # open solution results sidebar
     sidebar_open(id = "right_sidebar", pane_id = "results_pane")
     sidebar_enable(id = "right_sidebar", pane_id = "contrast_pane")
