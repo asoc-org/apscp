@@ -125,6 +125,7 @@ export class Heatmapper {
 
   /**
    * Add solution to widget.
+   * @param {object} solution - Solution object.
    * @return {void}
    */
   addSolution(solution) {

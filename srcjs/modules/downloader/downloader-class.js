@@ -4,6 +4,7 @@ import "tom-select/dist/css/tom-select.bootstrap5.css";
 import TomSelect from 'tom-select/dist/js/tom-select.complete.min.js';
 // functions to create elements
 import {projectSelectOptions} from "../utils/projectSelectOptions.js";
+import {selectOption} from "../utils/projectSelectOptions.js";
 // styling
 import "./css/style.css";
 
@@ -175,7 +176,16 @@ export class Downloader {
         }
       }
     });
+  }
 
+  /**
+   * Add project component.
+  * @param {object} x - Project component object.
+   * @return {void}
+   */
+  addProjectComponent(x) {
+    // add solution to select elements
+    this._select.tomselect.addOption(selectOption(x));
   }
 
 }

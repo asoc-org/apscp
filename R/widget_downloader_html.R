@@ -50,7 +50,6 @@ downloader_html <- function(id, style, class, ...) {
           "Download data"
         ),
         htmltools::tags$div(
-          # style = "display: none",
           style = "visibility: hidden; position: absolute;",
           shiny::downloadLink(
             outputId = paste0(id, "_button"),
