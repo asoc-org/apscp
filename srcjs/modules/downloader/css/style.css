@@ -27,8 +27,9 @@
    ========================================================================== */
 
 .downloader .downloader-button-container {
-  margin-top: var(--space-sm);
   width: fit-content;
+  width: 50%;
+  margin: var(--space-sm) auto 0 auto;
 }
 
 .downloader .downloader-button-container:has(> button[disabled]){
