@@ -54,5 +54,5 @@ x <- create_tile_from_sf(sim_data)
 
 # get source identifier
 mapgl_source_id(x)
-#> [1] "src-file52eb10f87569.pmtiles"
+#> [1] "src-file3f1a4baef9a4.pmtiles"
 ```

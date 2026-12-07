@@ -18,6 +18,7 @@ object.
 
 Other functions for reading and writing data:
 [`deserialize_object()`](https://asoc-org.github.io/apscp/reference/deserialize_object.md),
+[`export_project()`](https://asoc-org.github.io/apscp/reference/export_project.md),
 [`read_dataset()`](https://asoc-org.github.io/apscp/reference/read_dataset.md),
 [`read_matrix()`](https://asoc-org.github.io/apscp/reference/read_matrix.md),
 [`read_project()`](https://asoc-org.github.io/apscp/reference/read_project.md),
@@ -50,7 +51,7 @@ print(x)
 #> • Dataset:
 #>   • Number of planning units: 48447
 #>   • Planning unit path:
-#>   /tmp/RtmpqtPuDL/file52eb265325b1/antarctic-peninsula.gpkg
+#>   /tmp/RtmpKFIqqN/file3f1a79d851cf/antarctic-peninsula.gpkg
 #>   • Boundary path:
 #>   /home/runner/.cache/R/renv/library/profiles/dev/renv/apscp-b1608be9/linux-ubuntu-resolute/R-4.6/x86_64-pc-linux-gnu/apscp/extdata/antarctic-peninsula.boundary.rds
 #>   • Boundary data loaded: TRUE

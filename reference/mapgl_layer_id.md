@@ -66,5 +66,5 @@ x <- new_cost(
 
 # get layer identifier
 mapgl_layer_id(x)
-#> [1] "lyr-a8701e53-3db3-4f41-8d1f-b3bec0372562"
+#> [1] "lyr-69cc8467-ac81-437a-b97b-fb5fc50a5258"
 ```

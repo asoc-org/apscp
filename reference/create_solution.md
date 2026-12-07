@@ -119,6 +119,6 @@ x <- create_solution(
 print(x)
 #> A <Solution> object.
 #> • name: "user solution"
-#> • id: "2b834ee6-b989-4294-899d-60393920bf7a"
+#> • id: "6145f4a6-ff3a-44fb-b24f-35059810878b"
 #> • layer: <Layer> object
 ```

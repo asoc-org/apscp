@@ -37,6 +37,7 @@ An invisible `TRUE` indicating success.
 
 Other functions for reading and writing data:
 [`deserialize_object()`](https://asoc-org.github.io/apscp/reference/deserialize_object.md),
+[`export_project()`](https://asoc-org.github.io/apscp/reference/export_project.md),
 [`read_builtin_project()`](https://asoc-org.github.io/apscp/reference/read_builtin_project.md),
 [`read_dataset()`](https://asoc-org.github.io/apscp/reference/read_dataset.md),
 [`read_matrix()`](https://asoc-org.github.io/apscp/reference/read_matrix.md),

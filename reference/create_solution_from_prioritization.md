@@ -134,6 +134,6 @@ x <- create_solution_from_prioritization(
 print(x)
 #> A <Solution> object.
 #> • name: "sol"
-#> • id: "70ab38b4-028b-4378-beea-eed2bc7f8bab"
+#> • id: "57ecf012-852c-4be1-82d8-21bc146dd7ec"
 #> • layer: <Layer> object
 ```

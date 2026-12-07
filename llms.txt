@@ -362,6 +362,8 @@ Functions for reading and writing from disk and memory.
 
 - [`deserialize_object()`](https://asoc-org.github.io/apscp/reference/deserialize_object.md)
   : Deserialize
+- [`export_project()`](https://asoc-org.github.io/apscp/reference/export_project.md)
+  : Export project
 - [`read_builtin_project()`](https://asoc-org.github.io/apscp/reference/read_builtin_project.md)
   : Read builtin project
 - [`read_dataset()`](https://asoc-org.github.io/apscp/reference/read_dataset.md)
@@ -483,6 +485,18 @@ Functions for widget to create heat maps from solutions.
   : Reset heat mapper widget
 - [`compute_heatmap()`](https://asoc-org.github.io/apscp/reference/compute_heatmap.md)
   : Compute heat map
+
+## Downloader widget
+
+Functions for widget to download data.
+
+- [`downloaderOutput()`](https://asoc-org.github.io/apscp/reference/downloader-shiny.md)
+  [`renderDownloader()`](https://asoc-org.github.io/apscp/reference/downloader-shiny.md)
+  : Shiny bindings for downloader
+- [`downloader()`](https://asoc-org.github.io/apscp/reference/downloader.md)
+  : Downloader
+- [`downloader_add_project_component()`](https://asoc-org.github.io/apscp/reference/downloader_add_project_component.md)
+  : Add project component to downloader widget
 
 ## Tile server
 

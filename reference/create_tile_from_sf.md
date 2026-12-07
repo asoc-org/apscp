@@ -81,6 +81,6 @@ x <- create_tile_from_sf(sim_data)
 print(x)
 #> A <Tile> object.
 #> • source_layer: "layer"
-#> • path: "/tmp/RtmpqtPuDL/file52eb35a618a6.pmtiles"
+#> • path: "/tmp/RtmpKFIqqN/file3f1a33f6aaed.pmtiles"
 #> • max_zoom: 8
 ```

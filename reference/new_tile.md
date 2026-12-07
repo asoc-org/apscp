@@ -60,6 +60,6 @@ x <- new_tile(source = "data-src", path = path, max_zoom = 5)
 print(x)
 #> A <Tile> object.
 #> • source_layer: "data-src"
-#> • path: "/tmp/RtmpqtPuDL/file52eb73bfac75.pmtiles"
+#> • path: "/tmp/RtmpKFIqqN/file3f1a59ca0ab9.pmtiles"
 #> • max_zoom: 5
 ```
