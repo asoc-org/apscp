@@ -97,6 +97,12 @@ reference:
       - has_concept("heatmapper")
       - compute_heatmap
 
+  - title: Downloader widget
+    desc: >
+      Functions for widget to download data.
+    contents:
+      - has_concept("downloader")
+
   - title: Tile server
     desc: >
       Functions for creating a tile server.

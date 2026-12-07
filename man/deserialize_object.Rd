@@ -48,6 +48,7 @@ print(d)
 See \code{\link[=serialize_object]{serialize_object()}} for the opposite of this function.
 
 Other functions for reading and writing data:
+\code{\link[=export_project]{export_project()}},
 \code{\link[=read_builtin_project]{read_builtin_project()}},
 \code{\link[=read_dataset]{read_dataset()}},
 \code{\link[=read_matrix]{read_matrix()}},

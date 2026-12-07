@@ -47,6 +47,7 @@ print(x)
 \seealso{
 Other functions for reading and writing data:
 \code{\link[=deserialize_object]{deserialize_object()}},
+\code{\link[=export_project]{export_project()}},
 \code{\link[=read_builtin_project]{read_builtin_project()}},
 \code{\link[=read_matrix]{read_matrix()}},
 \code{\link[=read_project]{read_project()}},

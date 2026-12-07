@@ -34,6 +34,7 @@ write_sf_data(x, path2)
 \seealso{
 Other functions for reading and writing data:
 \code{\link[=deserialize_object]{deserialize_object()}},
+\code{\link[=export_project]{export_project()}},
 \code{\link[=read_builtin_project]{read_builtin_project()}},
 \code{\link[=read_dataset]{read_dataset()}},
 \code{\link[=read_matrix]{read_matrix()}},

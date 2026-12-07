@@ -341,6 +341,7 @@ map_project <- function(x, ...) {
 #'
 #' @return An invisible `TRUE`.
 #'
+#' @family io
 #' @export
 export_project <- function(x, path, ids = NULL) {
   # assert valid arguments
@@ -356,7 +357,7 @@ export_project <- function(x, path, ids = NULL) {
   dir.create(temp_dir, showWarnings = FALSE, recursive = TRUE)
   temp_path <- paste0(temp_dir, "/", basename(path))
 
-  # identify project compononents to retain
+  # identify project components to retain
   pc <-
     list(x$features, x$locks, x$costs, x$solutions, x$products) |>
     unlist(recursive = FALSE)
