@@ -34,5 +34,5 @@ Other functions for simulating data:
 ``` r
 # simulate PMTiles file
 simulate_pmtiles_file()
-#> [1] "/tmp/RtmpKFIqqN/file3f1a70a8710b.pmtiles"
+#> [1] "/tmp/RtmpvAOFKs/file279e2f0b667b.pmtiles"
 ```

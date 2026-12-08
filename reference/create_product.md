@@ -109,6 +109,6 @@ x <- create_product(
 print(x)
 #> A <Product> object.
 #> • name: "prod"
-#> • id: "f0637c2d-688a-43c3-9764-fe3f4600105f"
+#> • id: "5011fa02-8395-49f1-9ecc-6b157b3c525f"
 #> • layer: <Layer> object
 ```

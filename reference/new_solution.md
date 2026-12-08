@@ -88,6 +88,6 @@ x <- new_solution(
 print(x)
 #> A <Solution> object.
 #> • name: "solution"
-#> • id: "ad6b5894-6369-498e-91cf-aa5c8f01d2f7"
+#> • id: "e4274c8d-f5d6-43a3-8ea4-20c9685982d1"
 #> • layer: <Layer> object
 ```

@@ -94,6 +94,6 @@ x <- create_tile_from_project(
 print(x)
 #> A <Tile> object.
 #> • source_layer: "layer"
-#> • path: "/tmp/RtmpKFIqqN/file3f1a6f37642e.pmtiles"
+#> • path: "/tmp/RtmpvAOFKs/file279e2eaaeba6.pmtiles"
 #> • max_zoom: 8
 ```

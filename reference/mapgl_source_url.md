@@ -49,5 +49,5 @@ x <- create_tile_from_sf(sim_data)
 
 # get layer identifier
 mapgl_source_url(x)
-#> [1] "http://localhost:8085/file3f1a7772d523.pmtiles"
+#> [1] "http://localhost:8085/file279e55dc7a29.pmtiles"
 ```
