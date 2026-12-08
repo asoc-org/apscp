@@ -71,6 +71,31 @@ test_that("active locks", {
   )
 })
 
+test_that("single objective", {
+  # define skips
+  skip_if_not_installed("rcbc")
+  skip_if_not_installed("prioritizr")
+  # simulate data
+  p <- simulate_project()
+  s <- withr::with_seed(500, simulate_prioritization_settings(p))
+  # set all targets and weights to be equal
+  s$features$target <- 0.3
+  s$features$weight <- 1
+  # disable targets for features not related to biodiversity zone
+  s$features$targets[s$features$zone != "Biodiversity"] <- 0
+  s$features$weights[s$features$zone != "Biodiversity"] <- 0
+  # ensure no active costs or locks
+  s$locks <- s$locks[FALSE, , drop = FALSE]
+  s$costs$zones <- NA
+  # generate prioritization
+  x <- solve_prioritization(p, s)
+  # run tests
+  expect_s3_class(x, "Prioritization")
+  expect_type(x, "double")
+  expect_true(all(x %in% c(NA, seq(0, length(p$zones) * 2))))
+})
+
+
 test_that("both solvers work", {
   # define skips
   skip_if_not_installed("rcbc")

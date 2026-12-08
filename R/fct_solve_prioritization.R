@@ -130,6 +130,23 @@ solve_prioritization <- function(
     # nocov end
   }
 
+  # verify that user inputs are valid
+  if (
+    !any(
+      settings$features$target > 1e-3 & settings$features$weight > 1e-3,
+      na.rm = TRUE
+    )
+  ) {
+    rlang::abort(
+      paste(
+        "At least one feature must have a non-zero target and weight.",
+        "To resolve this, please try adjusting the targets and weight for",
+        "the features."
+      ),
+      class = "custom_error"
+    )
+  }
+
   # preliminary data processing
   ## costs settings
   costs_settings <- settings$costs
@@ -149,12 +166,15 @@ solve_prioritization <- function(
   pu_data[["_zeros"]] <- 0
 
   # build list of problems based on meeting target shortfalls
-  prob <- lapply(project$zones, function(x) {
+  feature_worst <- c()
+  prob <- list()
+  {for (i in seq_along(project$zones)) {
     ## extract settings for zone
+    x <- project$zones[[i]]
     zone_settings <-
       features_settings[features_settings$zone == x, , drop = FALSE]
     ## if no features, then skip
-    if (identical(nrow(zone_settings), 0L)) return(NULL)
+    if (identical(nrow(zone_settings), 0L)) next
     ## prepare zones object
     zones <- list(zone_settings$column)[rep(1, length(project$zones))]
     zones[[match(x, project$zones)]] <- zone_settings$column
@@ -170,12 +190,15 @@ solve_prioritization <- function(
       zone_settings$target *
       colSums(pu_data[, zone_settings$column, drop = FALSE], na.rm = TRUE)
     )
-    ## return problem
-    suppressWarnings(prioritizr::problem(
-      x = pu_data,
-      features = zones,
-      cost = rep("_zeros", length(project$zones))
-    )) |>
+    ## calculate feature worst based on zone weights
+    feature_worst <- c(feature_worst, sum(zone_settings$weight))
+    ## add problem with features
+    prob[[length(prob) + 1]] <-
+      suppressWarnings(prioritizr::problem(
+        x = pu_data,
+        features = zones,
+        cost = rep("_zeros", length(project$zones))
+      )) |>
       prioritizr::add_min_shortfall_objective(budget = 0) |>
       prioritizr::add_manual_targets(
         zone_settings[,
@@ -185,7 +208,7 @@ solve_prioritization <- function(
       ) |>
       prioritizr::add_feature_weights(matrix(zone_settings$weight, ncol = 1)) |>
       prioritizr::add_binary_decisions()
-  })
+  }}
 
   # remove any skipped zones because they had no feature targets
   skipped_zones <- vapply(prob, is.null, logical(1))
@@ -193,6 +216,7 @@ solve_prioritization <- function(
   prob <- prob[!skipped_zones]
 
   # add in extra problems based on cost layers
+  cost_worst <- numeric(nrow(costs_settings))
   {for (i in seq_len(nrow(costs_settings))) {
     ## prepare zones object
     zones <- list("_zeros")[rep(1, length(project$zones))]
@@ -203,6 +227,8 @@ solve_prioritization <- function(
     curr_pu_data <- pu_data[, c("id", "_zeros"), drop = FALSE]
     curr_pu_data$cost <- pu_data[[costs_settings$column[[i]]]]
     curr_pu_data$cost[is.na(curr_pu_data$cost)] <- 0
+    ## calculate worst value
+    cost_worst[[i]] <- sum(curr_pu_data$cost, na.rm = TRUE)
     ## prepare cost columns
     cost <- rep("cost", length(project$zones))
     cost[match(costs_settings$zone[[i]], project$zones)] <- "_zeros"
@@ -235,8 +261,29 @@ solve_prioritization <- function(
     locked <- rep(0, project$dataset$get_n_pu())
   }
 
-  # convert list of problems to multi_problem object
-  prob <- do.call(prioritizr::multi_problem, prob)
+  # generate prioritization
+  if (length(prob) > 1L) {
+    # if multiple problems, then formulation as multi-objective problem
+    ## convert list of problems to multi_problem object
+    prob <- do.call(prioritizr::multi_problem, prob)
+    ## add multi-objective approach
+    prob <- prioritizr::add_ref_point_approach(
+      prob,
+      best = rep(0, length(prob$problems)),
+      worst = c(feature_worst, cost_worst),
+      verbose = verbose
+    )
+  } else if (identical(length(prob), 1L)) {
+    # otherwise, then formulation as single-objective problem
+    prob <- prob[[1]]
+  } else {
+    # nocov start
+    rlang::abort(
+      "Can't generate solution because all settings have been toggled off.",
+      class = "custom_error"
+    )
+    # nocov end
+  }
 
   # add solver
   if (identical(solver, "cbc")) {
@@ -257,18 +304,6 @@ solve_prioritization <- function(
     # nocov end
   }
 
-  # add multi-objective approach
-  ## initialize weights
-  moo_zones <- c(prob_zones, costs_settings$zone)
-  moo_freq <- as.data.frame(table(moo_zones))
-  moo_weights <- 1 / moo_freq[[2]][match(moo_zones, moo_freq[[1]])]
-  ## add approach
-  prob <- prioritizr::add_ref_point_approach(
-    prob,
-    weights = matrix(moo_weights, nrow = 1),
-    verbose = verbose
-  )
-
   # solve problem
   # nocov start
   if (identical(Sys.getenv("TESTTHAT"), "true")) {
@@ -281,7 +316,7 @@ solve_prioritization <- function(
       silent = TRUE
     )
     if (inherits(sol, "try-error")) {
-      cli::cli_abort("Failed to generate solution!")
+      rlang::abort(sol)
     }
   } else {
     sol <- solve(prob, run_checks = FALSE, force = TRUE)

@@ -77,26 +77,6 @@ app_server_solution <- quote({
   observeEvent(input$solver_settings, {
     # define inputs
     req(input$solver_settings)
-    # verify that user inputs are valid
-    is_valid <- any(
-      input$solver_settings$features$target > 1e-3 &
-      input$solver_settings$features$weight > 1e-3,
-      na.rm = TRUE
-    )
-    # if invalid, then display popup and reset solver
-    if (!isTRUE(is_valid)) {
-      alert_error(
-        text = paste(
-          "At least one feature must have a non-zero target and weight.",
-          "To resolve this, please try adjusting the targets and weight for",
-          "the features."
-        )
-      )
-      ## reset solver status
-      solver_reset("solver")
-      ## exit observer
-      return()
-    }
     # create id for solution and set as task id
     id <- hash_prioritization_settings(input$solver_settings)
     app_data$task_id <- id
@@ -133,22 +113,24 @@ app_server_solution <- quote({
       inherits(result$prioritization, "try-error") ||
       inherits(result$metrics, "try-error")
     ) {
-      shinyalert::shinyalert(
-        title = "Oops",
-        text = paste(
-          "Something went unexpected wrong!",
-          "To resolve this, please try the solution settings and try again."
-        ),
-        size = "s",
-        closeOnEsc = TRUE,
-        closeOnClickOutside = TRUE,
-        type = "error",
-        showConfirmButton = TRUE,
-        confirmButtonText = "OK",
-        timer = 0,
-        confirmButtonCol = "#0275d8",
-        animation = TRUE
+      ## define default error message
+      error_msg <- paste(
+        "Something went unexpected wrong!",
+        "To resolve this, please try changing the solution settings",
+        "and try again."
       )
+      ## if custom error, then extract it and use for alert
+      if (
+        inherits(result$prioritization, "try-error") &&
+        inherits(attr(result$prioritization, "condition"), "custom_error")
+      ) {
+        error_msg <- attr(result$prioritization, "condition")$message
+      }
+      ## throw error
+      alert_error(text = error_msg)
+      ## reset solver
+      solver_reset("solver")
+      ## exit observer
       return()
     }
     # if needed, cache result
