@@ -46,7 +46,7 @@ x <- simulate_project()
 print(x)
 #> • Metadata:
 #>   • name: Project
-#>   • version: 0.0.2
+#>   • version: 0.0.4
 #>   • author_name: Unknown
 #>   • author_email: Unknown
 #> • Mapping:
@@ -56,8 +56,8 @@ print(x)
 #>   • bbox: -20, -30, 20, 30(xmin/ymin/xmax/ymax)
 #> • Dataset:
 #>   • Number of planning units: 90
-#>   • Planning unit path: /tmp/RtmpvAOFKs/file279e93fdaf1.gpkg
-#>   • Boundary path: /tmp/RtmpvAOFKs/file279ea21109a.rds
+#>   • Planning unit path: /tmp/Rtmpj7tG7k/file2577d6e95f.gpkg
+#>   • Boundary path: /tmp/Rtmpj7tG7k/file25771c7506f8.rds
 #>   • Boundary data loaded: TRUE
 #> • Components:
 #>   • Number of features: 5

@@ -62,7 +62,7 @@ print(x)
 #> • Dataset:
 #>   • Number of planning units: 48447
 #>   • Planning unit path:
-#>   /tmp/RtmpvAOFKs/file279e3f757e64/antarctic-peninsula.gpkg
+#>   /tmp/Rtmpj7tG7k/file25774b035e8a/antarctic-peninsula.gpkg
 #>   • Boundary path:
 #>   /home/runner/.cache/R/renv/library/profiles/dev/renv/apscp-b1608be9/linux-ubuntu-resolute/R-4.6/x86_64-pc-linux-gnu/apscp/extdata/antarctic-peninsula.boundary.rds
 #>   • Boundary data loaded: TRUE

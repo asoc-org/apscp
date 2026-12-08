@@ -67,7 +67,7 @@ x <- create_dataset_from_sf(sim_data)
 print(x)
 #> A <Dataset> object.
 #> • Number of planning units: 90
-#> • Planning unit path: /tmp/RtmpvAOFKs/file279e3c6c4863.gpkg
-#> • Boundary path: /tmp/RtmpvAOFKs/file279e403ddec2.rds
+#> • Planning unit path: /tmp/Rtmpj7tG7k/file25776bdb8bf8.gpkg
+#> • Boundary path: /tmp/Rtmpj7tG7k/file25773f5e6e54.rds
 #> • Boundary data loaded: TRUE
 ```

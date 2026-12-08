@@ -111,7 +111,7 @@ x <- new_feature(
 print(x)
 #> A <Feature> object.
 #> • name: "species 1"
-#> • id: "5eee770b-cf86-4a1c-ac82-83993c2f0ab8"
+#> • id: "3c5248a3-f5c1-45fd-b102-d7ce2f12ee9a"
 #> • zone_targets: 0.1, 0.2, and 0.3
 #> • zone_weights: 0.5, 1, and 0.7
 #> • zone_helds: 0.2, 0.3, and 0.1

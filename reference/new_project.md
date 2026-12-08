@@ -214,7 +214,7 @@ x <- new_project(
 print(x)
 #> • Metadata:
 #>   • name: Project
-#>   • version: 0.0.2
+#>   • version: 0.0.4
 #>   • author_name: Unknown
 #>   • author_email: Unknown
 #> • Mapping:
@@ -224,8 +224,8 @@ print(x)
 #>   • bbox: -20, -30, 20, 30(xmin/ymin/xmax/ymax)
 #> • Dataset:
 #>   • Number of planning units: 90
-#>   • Planning unit path: /tmp/RtmpvAOFKs/file279e32237b78.gpkg
-#>   • Boundary path: /tmp/RtmpvAOFKs/file279ed6b50f0.rds
+#>   • Planning unit path: /tmp/Rtmpj7tG7k/file2577346f5bb4.gpkg
+#>   • Boundary path: /tmp/Rtmpj7tG7k/file25773be149b7.rds
 #>   • Boundary data loaded: TRUE
 #> • Components:
 #>   • Number of features: 2
