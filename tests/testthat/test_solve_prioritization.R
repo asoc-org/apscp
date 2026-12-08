@@ -10,7 +10,7 @@ test_that("basic", {
   s$features$weight <- 1
   # ensure no active costs or locks
   s$locks <- s$locks[FALSE, , drop = FALSE]
-  s$costs$zones <- NA
+  s$costs$zone <- NA
   # generate prioritization
   x <- solve_prioritization(p, s)
   # run tests
@@ -54,7 +54,7 @@ test_that("active locks", {
   s$features$target <- 0.01
   s$features$weight <- 1
   # ensure no active costs
-  s$costs$zones <- NA
+  s$costs$zone <- NA
   # generate prioritization
   x <- solve_prioritization(p, s)
   # run tests
@@ -69,6 +69,30 @@ test_that("active locks", {
     ),
     "locks not applied correctly"
   )
+})
+
+test_that("single objective", {
+  # define skips
+  skip_if_not_installed("rcbc")
+  skip_if_not_installed("prioritizr")
+  # simulate data
+  p <- simulate_project()
+  s <- withr::with_seed(500, simulate_prioritization_settings(p))
+  # set all targets and weights to be equal
+  s$features$target <- 0.3
+  s$features$weight <- 1
+  # disable targets for features not related to biodiversity zone
+  s$features$target[s$features$zone != "Biodiversity"] <- 0
+  s$features$weight[s$features$zone != "Biodiversity"] <- 0
+  # ensure no active costs or locks
+  s$locks <- s$locks[FALSE, , drop = FALSE]
+  s$costs$zone <- NA
+  # generate prioritization
+  x <- solve_prioritization(p, s)
+  # run tests
+  expect_s3_class(x, "Prioritization")
+  expect_type(x, "double")
+  expect_true(all(x %in% c(NA, seq(0, length(p$zones) * 2))))
 })
 
 test_that("both solvers work", {
@@ -98,7 +122,7 @@ test_that("expected behavior (no locks)", {
   p <- read_builtin_project()
   s <- simulate_prioritization_settings(p)
   # ensure no active costs or locks
-  s$costs$zones <- NA
+  s$costs$zone <- NA
   s$locks <- s$locks[0, , drop = FALSE]
   # create settings to focus only on each zone
   s <- lapply(p$zones, function(x) {
@@ -128,7 +152,7 @@ test_that("expected behavior (active locks)", {
   p <- read_builtin_project()
   s <- simulate_prioritization_settings(p)
   # ensure no active costs or locks
-  s$costs$zones <- NA
+  s$costs$zone <- NA
   # create settings to focus only on each zone
   s <- lapply(p$zones, function(x) {
     s$locks$zone <- x
@@ -148,6 +172,20 @@ test_that("expected behavior (active locks)", {
       })
     )
   )
+})
+
+test_that("errors", {
+  # simulate data
+  p <- simulate_project()
+  s <- withr::with_seed(500, simulate_prioritization_settings(p))
+  # set all targets and weights to be equal
+  s$features$target <- 0
+  s$features$weight <- 0
+  # ensure no active costs or locks
+  s$locks <- s$locks[FALSE, , drop = FALSE]
+  s$costs$zone <- NA
+  # generate prioritization
+  expect_error(solve_prioritization(p, s), "one feature")
 })
 
 test_that("convert_lock_settings_to_allocation", {

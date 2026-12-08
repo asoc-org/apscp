@@ -308,7 +308,8 @@ export class FeatureControl {
    * @return {Array<FeatureSetting>}
    */
   getFeaturesInMenu() {
-    return toArray(this._select.tomselect.getValue());
+    return toArray(this._select.tomselect.getValue())
+      .filter(x => x !== "_selectall");
   }
 
   /**
